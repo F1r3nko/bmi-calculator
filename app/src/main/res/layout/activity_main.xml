@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <EditText
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:hint="kg"
+        android:id="@+id/et_weight"/>
+    <EditText
+        android:id="@+id/et_height"
+
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:hint="cm"
+        />
+    <EditText
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:hint="age"
+        android:id="@+id/et_age"/>
+    <EditText
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:hint="name"
+        android:id="@+id/et_name"/>
+    <EditText
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:hint="surname"
+        android:id="@+id/et_surname"/>
+    <Button
+        android:id="@+id/switch_to_result_layout"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="submit"
+        />
+
+</LinearLayout>

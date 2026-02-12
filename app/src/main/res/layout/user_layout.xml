@@ -63,7 +63,8 @@
                 android:text="LAST NAME"
                 android:textColor="@color/yellow"
                 android:textSize="18sp"
-                android:textStyle="bold"/>
+                android:textStyle="bold"
+                />
 
             <EditText
                 android:id="@+id/et_last_name"

@@ -16,9 +16,9 @@ public class IntroActivity extends AppCompatActivity {
         EdgeToEdge.enable(this);
         setContentView(R.layout.intro_layout);
 
-        bt = findViewById(R.id.switch_to_activity_main);
+        bt = findViewById(R.id.btnUser);
         bt.setOnClickListener((view) -> {
-            Intent i = new Intent(IntroActivity.this,MainActivity.class);
+            Intent i = new Intent(IntroActivity.this,UserActivity.class);
             startActivity(i);        });
 
 

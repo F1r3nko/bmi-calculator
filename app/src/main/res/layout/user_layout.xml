@@ -7,12 +7,23 @@
         android:gravity="center_horizontal"
         android:padding="20dp"
         android:background="@color/darkGrey">
+    <ImageButton
+        android:id="@+id/btnSettings"
+        android:layout_marginTop="20dp"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:background="@null"
+        android:clickable="false"
+        android:layout_gravity="left"
+        android:scaleType="centerInside"
+        android:src="@drawable/setting"
+        />
 
         <TextView
             android:paddingTop="150dp"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="USER PROFILE"
+            android:text="@string/userProfile"
             android:textColor="@color/yellow"
             android:textSize="22sp"
             android:textStyle="bold"
@@ -30,7 +41,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="FIRST NAME"
+                android:text="@string/firstName"
                 android:textColor="@color/yellow"
                 android:textSize="18sp"
                 android:textStyle="bold"/>
@@ -41,12 +52,13 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
                 android:background="@null"
-                android:hint="Enter name"
+                android:hint="@string/firstNameDescription"
                 android:inputType="textPersonName"
                 android:minHeight="48dp"
                 android:textColor="@color/yellow"
                 android:textColorHint="@color/darkYellow"
-                android:textSize="32sp" />
+                android:textSize="32sp"
+                />
         </LinearLayout>
 
         <LinearLayout
@@ -60,7 +72,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="LAST NAME"
+                android:text="@string/lastName"
                 android:textColor="@color/yellow"
                 android:textSize="18sp"
                 android:textStyle="bold"
@@ -72,7 +84,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
                 android:background="@null"
-                android:hint="Enter surname"
+                android:hint="@string/lastNameDescription"
                 android:inputType="textPersonName"
                 android:minHeight="48dp"
                 android:textColor="@color/yellow"
@@ -85,7 +97,7 @@
             android:layout_width="match_parent"
             android:layout_height="60dp"
             android:layout_marginTop="40dp"
-            android:text="CONTINUE"
+            android:text="@string/conctinue"
             android:textColor="@color/black"
             android:textSize="18sp"
             android:textStyle="bold"

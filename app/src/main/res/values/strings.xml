@@ -1,3 +1,40 @@
 <resources>
-    <string name="app_name">BMI_calculator</string>
+    <string name="app_name"             >BMI_calculator</string>
+    <string name="male"                 >MALE</string>
+    <string name="female"               >FEMALE</string>
+    <string name="height"               >Height - cm</string>
+    <string name="Weight"               >Weight - kg</string>
+    <string name="age"                  >Age</string>
+    <string name="description"          >Get ready to check your health</string>
+    <string name="topic"                >BMI Calculator</string>
+    <string name="start"                >START NOW</string>
+    <string name="nameSurname"          >NAME SURNAME</string>
+    <string name="reCalculate"          >RE-CALCULATE</string>
+    <string name="gender"               >GENDER</string>
+    <string name="ResultDescription"    >Height: %d cm | Weight: %d kg | Age: %d</string>
+    <string name="userProfile"          >USER PROFILE</string>
+    <string name="firstName"            >FIRST NAME</string>
+    <string name="lastName"             >LAST NAME</string>
+    <string name="firstNameDescription" >Enter name</string>
+    <string name="lastNameDescription"  >Enter surname</string>
+    <string name="calculate"            >CALCULATE</string>
+    <string name="conctinue"            >CONTINUE</string>
+    <string name="errorName"            >Please fill up the whole name!</string>
+    <string name="errorGender"          >Choose a gender!</string>
+    <string name="errorWeight"          >Set your weight!</string>
+    <string name="errorAge"             >Set your age!</string>
+    <string name="errorNumbers"         >"Set valid numbers!"</string>
+    <string name="slovak"               >SLOVAK</string>
+    <string name="english"              >ENGLISH</string>
+
+
+
+
+
+
+
+
+
+
+
 </resources>

@@ -1,12 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
         xmlns:app="http://schemas.android.com/apk/res-auto"
-        android:background="@color/darkGrey"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:background="@color/darkGrey"
         android:fillViewport="true"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical"
         android:padding="20dp">
+
+    <ImageButton
+        android:layout_marginTop="20dp"
+        android:id="@+id/btnSettings"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:background="@null"
+        android:clickable="false"
+        android:scaleType="centerInside"
+        android:src="@drawable/setting"
+         />
+
 
         <TextView
             android:id="@+id/nameSurname"
@@ -47,13 +60,13 @@
                     android:clickable="false"
                     android:scaleType="centerInside"
                     android:src="@drawable/male"
-                    android:contentDescription="male"
+                    android:contentDescription="@string/male"
                    />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="MALE"
+                    android:text="@string/male"
                     android:textColor="@color/yellow"
                     android:textSize="14sp"
                     android:textStyle="bold"
@@ -80,13 +93,13 @@
                     android:clickable="false"
                     android:scaleType="centerInside"
                     android:src="@drawable/female"
-                    android:contentDescription="female"
+                    android:contentDescription="@string/female"
                      />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="FEMALE"
+                    android:text="@string/female"
                     android:textColor="@color/yellow"
                     android:textSize="14sp"
                     android:textStyle="bold"
@@ -107,7 +120,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="HEIGHT (cm)"
+                android:text="@string/height"
                 android:textColor="@color/yellow"
                 android:textSize="14sp"/>
 
@@ -161,7 +174,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="WEIGHT (kg)"
+                    android:text="@string/Weight"
                     android:textColor="@color/yellow"
                     android:textSize="14sp"/>
 
@@ -192,7 +205,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="AGE"
+                    android:text="@string/age"
                     android:textColor="@color/yellow"
                     android:textSize="14sp"/>
 
@@ -218,7 +231,7 @@
             android:layout_height="60dp"
             android:layout_marginTop="30dp"
             android:layout_marginBottom="20dp"
-            android:text="CALCULATE"
+            android:text="@string/calculate"
             android:textColor="@color/black"
             android:textSize="18sp"
             android:textStyle="bold"

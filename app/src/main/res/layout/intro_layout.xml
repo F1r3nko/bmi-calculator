@@ -4,23 +4,37 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:background="@color/darkGrey"
-    android:gravity="center"
-    android:padding="30dp">
+    android:padding="20dp">
+    <ImageButton
+        android:layout_marginTop="20dp"
+
+        android:id="@+id/btnSettings"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:background="@null"
+        android:clickable="false"
+        android:scaleType="centerInside"
+        android:src="@drawable/setting"
+        />
+
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:fontFamily="sans-serif-black"
-        android:text="BMI Calculator"
+        android:text="@string/topic"
         android:textColor="@color/yellow"
-        android:textSize="40sp" />
+        android:textSize="40sp"
+        android:layout_marginTop="250dp"
+        android:layout_gravity="center"/>
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Get ready to check your health"
+        android:text="@string/description"
         android:textColor="@color/darkYellow"
         android:textSize="18sp"
+        android:layout_gravity="center"
         android:layout_marginTop="10dp"/>
 
     <TextView
@@ -32,14 +46,16 @@
         android:fontFamily="sans-serif-black"
         android:text="3"
         android:textColor="@color/yellow"
-        android:textSize="80sp" />
+        android:textSize="80sp"
+        android:layout_gravity="center"/>
 
     <android.widget.Button
+        android:layout_gravity="center"
         android:id="@+id/btnUser"
         android:layout_width="match_parent"
         android:layout_height="60dp"
         android:background="@drawable/button_green"
-        android:text="START NOW"
+        android:text="@string/start"
         android:textStyle="bold"
         android:textSize="18sp"
         android:textColor="@color/black" />

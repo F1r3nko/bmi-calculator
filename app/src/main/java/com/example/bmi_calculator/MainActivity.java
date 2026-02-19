@@ -2,16 +2,19 @@ package com.example.bmi_calculator;
 
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.ActivityInfo;
 import android.os.Bundle;
 import android.view.View;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageButton;
 import android.widget.LinearLayout;
 import android.widget.SeekBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.android.material.slider.Slider;
@@ -30,6 +33,8 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+        EdgeToEdge.enable(this);
+        setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);// na vysku navzdy
 
         // Inicializácia
         tvNameSurname = findViewById(R.id.nameSurname);
@@ -40,6 +45,15 @@ public class MainActivity extends AppCompatActivity {
         tvHeight = findViewById(R.id.tvHeight);
         etWeight = findViewById(R.id.et_weight);
         etAge = findViewById(R.id.et_age);
+        ImageButton btnSettings = findViewById(R.id.btnSettings);
+
+        btnSettings.setOnClickListener(v -> {
+            Intent intentSetting = new Intent(MainActivity.this, LanguageActivity.class);
+            intentSetting.putExtra("OLD_ACTIVITY", IntroActivity.class.getName());
+            startActivity(intentSetting);
+
+
+        });
 
 
 
@@ -86,15 +100,15 @@ public class MainActivity extends AppCompatActivity {
 
         // Validácia cez Toast
         if (selectedGender.equals("neurcene")) {
-            Toast.makeText(this, "Vyber si pohlavie!", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, R.string.errorGender, Toast.LENGTH_SHORT).show();
             return;
         }
         if (strWeight.isEmpty()) {
-            Toast.makeText(this, "Zadaj svoju váhu!", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, R.string.errorWeight, Toast.LENGTH_SHORT).show();
             return;
         }
         if (strAge.isEmpty()) {
-            Toast.makeText(this, "Zadaj svoj vek!", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this,R.string.errorAge, Toast.LENGTH_SHORT).show();
             return;
         }
 
@@ -117,7 +131,7 @@ public class MainActivity extends AppCompatActivity {
             startActivity(intent);
 
         } catch (NumberFormatException e) {
-            Toast.makeText(this, "Zadaj platné čísla!", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this,R.string.errorNumbers, Toast.LENGTH_SHORT).show();
         }
     }
 }

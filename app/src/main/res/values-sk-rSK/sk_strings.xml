@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name"             >BMI_kalkulačka</string>
+    <string name="male"                 >MUŽ</string>
+    <string name="female"               >ŽENA</string>
+    <string name="just_weight"          >Hmotnosť </string>
+    <string name="just_height"          >Výška </string>
+    <string name="height"               >Výška - cm</string>
+    <string name="Weight"               >Hmotnosť - kg</string>
+    <string name="age"                  >Vek</string>
+    <string name="description"          >Pripravte sa na kontrolu svojho zdravia</string>
+    <string name="topic"                >BMI kalkulačka</string>
+    <string name="start"                >ZAČAŤ TERAZ</string>
+    <string name="nameSurname"          >MENO PRIEZVISKO</string>
+    <string name="reCalculate"          >PREPOČÍTAŤ</string>
+    <string name="gender"               >POHLAVIE</string>
+    <string name="ResultDescription"    >Výška: %d cm | Hmotnosť: %d kg | Vek: %d</string>
+    <string name="userProfile"          >POUŽÍVATEĽSKÝ PROFIL</string>
+    <string name="firstName"            >MENO</string>
+    <string name="lastName"             >PRIEZVISKO</string>
+    <string name="firstNameDescription" >Zadajte meno</string>
+    <string name="lastNameDescription"  >Zadajte priezvisko</string>
+    <string name="calculate"            >VYPOČITAŤ</string>
+    <string name="conctinue"            >POKRAČOVAŤ</string>
+    <string name="errorName"            >Prosím, vyplň celé meno!</string>
+    <string name="errorGender"          >Vyber si pohlavie!</string>
+    <string name="errorWeight"          >Zadaj svoju váhu!</string>
+    <string name="errorAge"             >Zadaj svoj vek!</string>
+    <string name="errorNumbers"         >"Zadaj platné čísla!"</string>
+    <string name="slovak"               >SLOVENČINA</string>
+    <string name="english"              >ANGLIČTINA</string>
+    <string name="settings"             >nastavenia</string>
+    <string name="tips_button"          >TIPY</string>
+    <string name="category_underweight" >Podváha</string>
+    <string name="category_normal"      >Normálna váha</string>
+    <string name="category_overweight"  >Nadváha</string>
+    <string name="category_obese"       >Obezita</string>
+
+
+
+</resources>

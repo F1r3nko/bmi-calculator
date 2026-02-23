@@ -48,11 +48,9 @@ public class MainActivity extends AppCompatActivity {
         ImageButton btnSettings = findViewById(R.id.btnSettings);
 
         btnSettings.setOnClickListener(v -> {
+
             Intent intentSetting = new Intent(MainActivity.this, LanguageActivity.class);
-            intentSetting.putExtra("OLD_ACTIVITY", IntroActivity.class.getName());
             startActivity(intentSetting);
-
-
         });
 
 
@@ -79,8 +77,49 @@ public class MainActivity extends AppCompatActivity {
 
         // Tlačidlo Calculate
         btnCalculate.setOnClickListener(v -> {
-            calculateBMI();
+            String weightStr = etWeight.getText().toString().trim();
+            String ageStr = etAge.getText().toString().trim();
+            String height = tvHeight.getText().toString().trim();
+
+
+            if (selectedGender == null || selectedGender.equals("neurcene")) {
+                Toast.makeText(MainActivity.this, R.string.errorGender, Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            if (weightStr.isEmpty()) {
+                Toast.makeText(MainActivity.this, R.string.errorWeight, Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            if (ageStr.isEmpty()) {
+                Toast.makeText(MainActivity.this, R.string.errorAge, Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            // v MainActivity – vo vnútri onClickListener pre btnCalculate
+            try {
+                double weight = Double.parseDouble(weightStr);
+                int age = Integer.parseInt(ageStr);
+                int heightCm = Integer.parseInt(height);
+
+                float bmi = BmiCalculate.calculateBMI(selectedGender, age, weight, heightCm);
+
+                Intent intent = new Intent(MainActivity.this, ResultActivity.class);
+                intent.putExtra("BMI", bmi);
+                intent.putExtra("USER_NAME", getIntent().getStringExtra("USER_NAME"));
+                intent.putExtra("GENDER", selectedGender);
+                intent.putExtra("HEIGHT", heightCm);
+                intent.putExtra("WEIGHT", weight);
+                intent.putExtra("AGE", age);
+
+                startActivity(intent);
+
+            } catch (NumberFormatException e) {
+                Toast.makeText(MainActivity.this, R.string.errorNumbers, Toast.LENGTH_SHORT).show();
+            }
         });
+
     }
 
     private void updateGenderUI() {
@@ -93,45 +132,5 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
-    private void calculateBMI() {
-        String strAge = etAge.getText().toString().trim();
-        String strWeight = etWeight.getText().toString().trim();
 
-
-        // Validácia cez Toast
-        if (selectedGender.equals("neurcene")) {
-            Toast.makeText(this, R.string.errorGender, Toast.LENGTH_SHORT).show();
-            return;
-        }
-        if (strWeight.isEmpty()) {
-            Toast.makeText(this, R.string.errorWeight, Toast.LENGTH_SHORT).show();
-            return;
-        }
-        if (strAge.isEmpty()) {
-            Toast.makeText(this,R.string.errorAge, Toast.LENGTH_SHORT).show();
-            return;
-        }
-
-        try {
-            double weightValue = Double.parseDouble(strWeight);
-            int ageValue = Integer.parseInt(strAge);
-            String user_name = getIntent().getStringExtra("USER_NAME");
-
-
-
-
-            // Odoslanie dát
-            Intent intent = new Intent(MainActivity.this, ResultActivity.class);
-            intent.putExtra("GENDER", selectedGender);
-            intent.putExtra("HEIGHT", (int) sliderHeight.getValue());
-            intent.putExtra("WEIGHT", weightValue);
-            intent.putExtra("AGE", ageValue);
-            intent.putExtra("USER_NAME", user_name);
-
-            startActivity(intent);
-
-        } catch (NumberFormatException e) {
-            Toast.makeText(this,R.string.errorNumbers, Toast.LENGTH_SHORT).show();
-        }
-    }
 }

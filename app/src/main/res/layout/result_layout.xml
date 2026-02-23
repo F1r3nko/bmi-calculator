@@ -7,28 +7,28 @@
     android:background="@color/darkGrey"
     android:orientation="vertical"
     android:padding="20dp">
-    <ImageButton
-        android:layout_marginTop="20dp"
 
+    <ImageButton
         android:id="@+id/btnSettings"
         android:layout_width="40dp"
         android:layout_height="40dp"
+        android:layout_marginTop="20dp"
         android:background="@null"
         android:clickable="false"
         android:scaleType="centerInside"
         android:src="@drawable/setting"
-        />
+        android:contentDescription="@string/settings" />
 
     <TextView
-        android:layout_gravity="center"
         android:id="@+id/resultTV_name"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:layout_marginBottom="20dp"
         android:text="@string/nameSurname"
         android:textColor="@color/yellow"
         android:textSize="24sp"
-        android:textStyle="bold"
-        android:layout_marginBottom="20dp"/>
+        android:textStyle="bold" />
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -56,51 +56,127 @@
             android:textStyle="bold"
             android:layout_marginTop="10dp"/>
 
-        <TextView
-            android:id="@+id/tv_res_details"
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center">
+
+        <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/ResultDescription"
-            android:textColor="@color/yellow"
-            android:textSize="16sp"
-            android:layout_marginTop="20dp"
-            android:gravity="center"/>
+            android:paddingHorizontal="25px">
+            <TextView
+                android:id="@+id/tv_res_height"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/just_height"
+                android:textColor="@color/yellow"
+                android:textSize="16sp"
+                android:gravity="center"/>
+            <TextView
+                android:id="@+id/tv_res_height_input"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="   "
+                android:textColor="@color/yellow"
+                android:textSize="16sp"
+                android:gravity="center"/>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text=" cm"
+                android:textSize="16sp"
+                android:textColor="@color/yellow"
+                />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingHorizontal="25px">
+                <TextView
+                    android:id="@+id/tv_res_weight"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/just_weight"
+                    android:textColor="@color/yellow"
+                    android:textSize="16sp"
+                    android:gravity="center"/>
+                <TextView
+                    android:id="@+id/tv_res_weight_input"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="   "
+                    android:textColor="@color/yellow"
+                    android:textSize="16sp"
+                    android:gravity="center"/>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text=" kg"
+                    android:textSize="16sp"
+                    android:textColor="@color/yellow"
+                    />
+            </LinearLayout>
     </LinearLayout>
 
-    <com.github.anastr.speedviewlib.SpeedView
-        android:id="@+id/bmiGauge"
+
+    <FrameLayout
+        android:id="@+id/bmiGaugeContainer"
         android:layout_width="260dp"
         android:layout_height="260dp"
-        android:layout_marginTop="24dp"
-        android:layout_marginBottom="8dp"
         android:layout_gravity="center"
-        app:sv_withTremble="false"
-        app:sv_speedTextSize="28sp"
-        app:sv_unitTextSize="14sp"
-        app:sv_speedTextColor="@color/black"
-        app:sv_unitTextColor="@color/black"
-        />
+        android:layout_marginTop="50px">
 
-    <TextView
-        android:layout_gravity="center"
-        android:id="@+id/tv_unit_label"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="kg/m²"
-        android:textColor="@color/yellow"
-        android:textSize="16sp"
-        android:layout_marginTop="4dp"/>
+        <com.github.anastr.speedviewlib.TubeSpeedometer
+            android:id="@+id/bmiGauge"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:sv_withTremble="false"
+            app:sv_speedTextSize="28sp"
+            app:sv_unitTextSize="14sp"
+            app:sv_speedTextColor="@color/lightGrey"
+            app:sv_unitTextColor="@color/lightGrey"
+            app:sv_speedometerWidth="50dp"
+            app:sv_markWidth="4dp" />
+
+        <TextView
+            android:id="@+id/tv_unit_label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="Normal"
+            android:textColor="@android:color/white"
+            android:textStyle="bold"
+            android:textSize="18sp"
+            android:gravity="center" />
+    </FrameLayout>
+
+
+    <android.widget.Button
+        android:id="@+id/btn_tips"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:layout_marginTop="16dp"
+        android:backgroundTint="@null"
+        android:background="@drawable/button_green"
+        android:text="@string/tips_button"
+        android:textColor="@color/black"
+        android:textSize="18sp"
+        android:textStyle="bold" />
 
     <android.widget.Button
         android:id="@+id/back_to_main"
         android:layout_width="match_parent"
         android:layout_height="60dp"
-        android:layout_marginTop="30dp"
+        android:layout_marginTop="16dp"
         android:background="@drawable/button_green"
         android:backgroundTint="@null"
         android:text="@string/reCalculate"
         android:textColor="@color/black"
         android:textSize="18sp"
         android:textStyle="bold" />
+    </LinearLayout>
 
 </LinearLayout>

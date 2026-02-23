@@ -2,6 +2,8 @@
     <string name="app_name"             >BMI_calculator</string>
     <string name="male"                 >MALE</string>
     <string name="female"               >FEMALE</string>
+    <string name="just_weight"          >Weight </string>
+    <string name="just_height"          >Height </string>
     <string name="height"               >Height - cm</string>
     <string name="Weight"               >Weight - kg</string>
     <string name="age"                  >Age</string>
@@ -26,6 +28,12 @@
     <string name="errorNumbers"         >"Set valid numbers!"</string>
     <string name="slovak"               >SLOVAK</string>
     <string name="english"              >ENGLISH</string>
+    <string name="settings"             >settings</string>
+    <string name="tips_button"          >TIPS</string>
+    <string name="category_underweight" >Underweight</string>
+    <string name="category_normal"      >Normal</string>
+    <string name="category_overweight"  >Overweight</string>
+    <string name="category_obese"       >Obese</string>
 
 
 

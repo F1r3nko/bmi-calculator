@@ -28,10 +28,19 @@ public class LanguageActivity extends AppCompatActivity {
         layoutEnglish = findViewById(R.id.layoutEnglish);
         btnBack = findViewById(R.id.btnBack);
 
+
+
+
         layoutSlovak.setOnClickListener(view -> setLocale("sk"));
         layoutEnglish.setOnClickListener(view -> setLocale("en"));
 
-        btnBack.setOnClickListener(v -> finish());
+        btnBack.setOnClickListener(v -> {
+            Intent intentSetting = null;
+            intentSetting = new Intent(LanguageActivity.this, IntroActivity.class);
+
+            startActivity(intentSetting);
+
+        });
     }
 
     private void setLocale(String langCode) {

@@ -6,4 +6,8 @@
     <color name="darkYellow">#55FFEB3B</color>
     <color name="darkGrey">#121212</color>
     <color name="lightGrey">#1E1E1E</color>
+    <color name="red">#FF0000</color>
+    <color name="green">#4CAF50</color>
+    <color name="blue">#2196F3</color>
+    <color name="orange">#FF5722</color>
 </resources>

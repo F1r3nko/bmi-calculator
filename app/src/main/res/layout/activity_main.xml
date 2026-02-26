@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
         xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:background="@color/darkGrey"
         android:fillViewport="true"
         android:layout_width="match_parent"
@@ -26,7 +25,7 @@
             android:id="@+id/nameSurname"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="NAME SURNAME"
+            android:text="@string/nameSurname"
             android:textColor="@color/yellow"
             android:textSize="22sp"
             android:textStyle="bold"

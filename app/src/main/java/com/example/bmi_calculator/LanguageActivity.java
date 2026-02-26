@@ -9,14 +9,12 @@ import android.util.DisplayMetrics;
 import android.widget.Button;
 import android.widget.LinearLayout;
 
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 
 import java.util.Locale;
 
 public class LanguageActivity extends AppCompatActivity {
-    private Button btnBack;
-    private LinearLayout layoutSlovak, layoutEnglish;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -24,9 +22,9 @@ public class LanguageActivity extends AppCompatActivity {
         setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
         setContentView(R.layout.language_layout);
 
-        layoutSlovak = findViewById(R.id.layoutSlovak);
-        layoutEnglish = findViewById(R.id.layoutEnglish);
-        btnBack = findViewById(R.id.btnBack);
+        LinearLayout layoutSlovak = findViewById(R.id.layoutSlovak);
+        LinearLayout layoutEnglish = findViewById(R.id.layoutEnglish);
+        Button btnBack = findViewById(R.id.btnBack);
 
 
 
@@ -35,8 +33,7 @@ public class LanguageActivity extends AppCompatActivity {
         layoutEnglish.setOnClickListener(view -> setLocale("en"));
 
         btnBack.setOnClickListener(v -> {
-            Intent intentSetting = null;
-            intentSetting = new Intent(LanguageActivity.this, IntroActivity.class);
+            Intent intentSetting = new Intent(LanguageActivity.this, IntroActivity.class);
 
             startActivity(intentSetting);
 

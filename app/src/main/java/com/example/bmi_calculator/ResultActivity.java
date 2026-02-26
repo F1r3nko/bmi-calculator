@@ -8,22 +8,15 @@ import android.os.Bundle;
 import android.widget.Button;
 import android.widget.ImageButton;
 import android.widget.TextView;
-
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
-
 import com.github.anastr.speedviewlib.TubeSpeedometer;
 import com.github.anastr.speedviewlib.components.Section;
-
 import java.util.Locale;
 
 public class ResultActivity extends AppCompatActivity {
 
-    TextView tvBmi, tvGender, tvNameSurname, tvCategory;
-    TextView tvHeightInput, tvWeightInput;   // pre výšku a hmotnosť
-    Button btnBack, btnTips;
-    TubeSpeedometer bmiGauge;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -33,18 +26,18 @@ public class ResultActivity extends AppCompatActivity {
         setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
 
         // findViewById
-        tvBmi = findViewById(R.id.tv_bmi_number);
-        tvGender = findViewById(R.id.tv_res_gender);
-        btnBack = findViewById(R.id.back_to_main);
-        btnTips = findViewById(R.id.btn_tips);
-        tvNameSurname = findViewById(R.id.resultTV_name);
-        tvCategory = findViewById(R.id.tv_unit_label);
-        bmiGauge = findViewById(R.id.bmiGauge);
+        TextView tvBmi = findViewById(R.id.tv_bmi_number);
+        TextView tvGender = findViewById(R.id.tv_res_gender);
+        Button btnBack = findViewById(R.id.back_to_main);
+        Button btnTips = findViewById(R.id.btn_tips);
+        TextView tvNameSurname = findViewById(R.id.resultTV_name);
+        TextView tvCategory = findViewById(R.id.tv_unit_label);
+        TubeSpeedometer bmiGauge = findViewById(R.id.bmiGauge);
         ImageButton btnSettings = findViewById(R.id.btnSettings);
 
         // nové TextView pre výšku a hmotnosť
-        tvHeightInput = findViewById(R.id.tv_res_height_input);
-        tvWeightInput = findViewById(R.id.tv_res_weight_input);
+        TextView tvHeightInput = findViewById(R.id.tv_res_height_input);
+        TextView tvWeightInput = findViewById(R.id.tv_res_weight_input);
 
         btnSettings.setOnClickListener(v -> {
             Intent intentSetting = new Intent(ResultActivity.this, LanguageActivity.class);
@@ -83,7 +76,6 @@ public class ResultActivity extends AppCompatActivity {
         String gender = intent.getStringExtra("GENDER");
         int height = intent.getIntExtra("HEIGHT", -1);
         double weight = intent.getDoubleExtra("WEIGHT", -1.0);
-        int age = intent.getIntExtra("AGE", -1);  // zatiaľ nevyužitý
 
         // Zobrazenie mena
         if (nameSurname != null && !nameSurname.isEmpty()) {
@@ -128,7 +120,7 @@ public class ResultActivity extends AppCompatActivity {
         // Tlačidlo Tipy – otvorenie webovej stránky podľa kategórie
         btnTips.setOnClickListener(v -> {
             String url = BmiCalculate.getUrlForCategoryKey(categoryKey);
-            if (url != null && !url.isEmpty()) {
+            if (!url.isEmpty()) {
                 Intent browserIntent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
                 startActivity(browserIntent);
             }

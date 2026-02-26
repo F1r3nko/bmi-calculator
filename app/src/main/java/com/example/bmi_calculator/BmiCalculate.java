@@ -42,4 +42,5 @@ public class BmiCalculate {
                 return "https://www.example.com/bmi-tips";
         }
     }
+
 }

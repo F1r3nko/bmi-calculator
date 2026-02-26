@@ -37,17 +37,25 @@
         android:layout_gravity="center"
         android:layout_marginTop="10dp"/>
 
-    <TextView
-        android:id="@+id/tvCountdown"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="50dp"
-        android:layout_marginBottom="50dp"
-        android:fontFamily="sans-serif-black"
-        android:text="3"
-        android:textColor="@color/yellow"
-        android:textSize="80sp"
-        android:layout_gravity="center"/>
+
+    <RelativeLayout
+        android:id="@+id/loadingPanel"
+        android:layout_width="match_parent"
+        android:layout_height="200dp"
+        android:gravity="center" >
+
+        <ProgressBar
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:indeterminate="true"
+            android:indeterminateTint="@color/yellow"
+
+
+
+            />
+    </RelativeLayout>
+
+
 
     <android.widget.Button
         android:layout_gravity="center"

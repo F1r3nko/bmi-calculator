@@ -1,32 +1,21 @@
 package com.example.bmi_calculator;
 
-import android.content.Context;
 import android.content.Intent;
 import android.content.pm.ActivityInfo;
 import android.os.Bundle;
-import android.view.View;
-import android.view.inputmethod.InputMethodManager;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageButton;
 import android.widget.LinearLayout;
-import android.widget.SeekBar;
 import android.widget.TextView;
 import android.widget.Toast;
-
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-
 import com.google.android.material.slider.Slider;
 
 public class MainActivity extends AppCompatActivity {
 
-    private TextView tvHeight, tvNameSurname;
-    private EditText etWeight, etAge;
     private LinearLayout layoutMale, layoutFemale;
-    private Slider sliderHeight;
-    private Button btnCalculate;
-
     private String selectedGender = "neurcene";
 
     @Override
@@ -37,14 +26,14 @@ public class MainActivity extends AppCompatActivity {
         setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);// na vysku navzdy
 
         // Inicializácia
-        tvNameSurname = findViewById(R.id.nameSurname);
-        btnCalculate = findViewById(R.id.btnCalculate);
+        TextView tvNameSurname = findViewById(R.id.nameSurname);
+        Button btnCalculate = findViewById(R.id.btnCalculate);
         layoutMale = findViewById(R.id.layoutMale);
         layoutFemale = findViewById(R.id.layoutFemale);
-        sliderHeight = findViewById(R.id.sliderHeight);
-        tvHeight = findViewById(R.id.tvHeight);
-        etWeight = findViewById(R.id.et_weight);
-        etAge = findViewById(R.id.et_age);
+        Slider sliderHeight = findViewById(R.id.sliderHeight);
+        TextView tvHeight = findViewById(R.id.tvHeight);
+        EditText etWeight = findViewById(R.id.et_weight);
+        EditText etAge = findViewById(R.id.et_age);
         ImageButton btnSettings = findViewById(R.id.btnSettings);
 
         btnSettings.setOnClickListener(v -> {
@@ -66,12 +55,12 @@ public class MainActivity extends AppCompatActivity {
 
         // Výber pohlavia - klik na celú kartu
         layoutMale.setOnClickListener(v -> {
-            selectedGender = "male";
+            selectedGender = getString(R.string.male);
             updateGenderUI();
         });
 
         layoutFemale.setOnClickListener(v -> {
-            selectedGender = "female";
+            selectedGender = getString(R.string.female);
             updateGenderUI();
         });
 
@@ -123,7 +112,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void updateGenderUI() {
-        if (selectedGender.equals("male")) {
+        if (selectedGender.equals(getString(R.string.male))) {
             layoutMale.setAlpha(1.0f);
             layoutFemale.setAlpha(0.4f);
         } else {

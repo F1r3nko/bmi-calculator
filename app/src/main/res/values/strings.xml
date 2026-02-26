@@ -2,8 +2,8 @@
     <string name="app_name"             >BMI_calculator</string>
     <string name="male"                 >MALE</string>
     <string name="female"               >FEMALE</string>
-    <string name="just_weight"          >Weight </string>
-    <string name="just_height"          >Height </string>
+    <string name="just_weight"          >Weight-></string>
+    <string name="just_height"          >Height-></string>
     <string name="height"               >Height - cm</string>
     <string name="Weight"               >Weight - kg</string>
     <string name="age"                  >Age</string>

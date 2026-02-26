@@ -7,16 +7,13 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageButton;
 import android.widget.Toast;
-
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 
 public class UserActivity extends AppCompatActivity {
 
-    private static final int REQ_LANGUAGE = 1001;
 
-    private EditText etFirstName, etLastName;
-    private Button btnNext;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -25,9 +22,9 @@ public class UserActivity extends AppCompatActivity {
         EdgeToEdge.enable(this);
         setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
 
-        etFirstName = findViewById(R.id.et_first_name);
-        etLastName = findViewById(R.id.et_last_name);
-        btnNext = findViewById(R.id.btnNext);
+        EditText etFirstName = findViewById(R.id.et_first_name);
+        EditText etLastName = findViewById(R.id.et_last_name);
+        Button btnNext = findViewById(R.id.btnNext);
         ImageButton btnSettings = findViewById(R.id.btnSettings);
 
 

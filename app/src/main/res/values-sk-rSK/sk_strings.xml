@@ -3,8 +3,8 @@
     <string name="app_name"             >BMI_kalkulačka</string>
     <string name="male"                 >MUŽ</string>
     <string name="female"               >ŽENA</string>
-    <string name="just_weight"          >Hmotnosť </string>
-    <string name="just_height"          >Výška </string>
+    <string name="just_weight"          >Hmotnosť-></string>
+    <string name="just_height"          >Výška-></string>
     <string name="height"               >Výška - cm</string>
     <string name="Weight"               >Hmotnosť - kg</string>
     <string name="age"                  >Vek</string>

@@ -65,7 +65,7 @@
         <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:paddingHorizontal="25px">
+            android:paddingHorizontal="15px">
             <TextView
                 android:id="@+id/tv_res_height"
                 android:layout_width="wrap_content"
@@ -94,7 +94,7 @@
             <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:paddingHorizontal="25px">
+                android:paddingHorizontal="15px">
                 <TextView
                     android:id="@+id/tv_res_weight"
                     android:layout_width="wrap_content"
@@ -146,8 +146,8 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
-            android:text="Normal"
-            android:textColor="@android:color/white"
+            android:text=" "
+            android:textColor="@color/yellow"
             android:textStyle="bold"
             android:textSize="18sp"
             android:gravity="center" />

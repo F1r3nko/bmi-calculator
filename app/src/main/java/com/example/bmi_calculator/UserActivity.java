@@ -42,8 +42,11 @@ public class UserActivity extends AppCompatActivity {
             if (name.isEmpty() || surname.isEmpty()) {
                 Toast.makeText(this, R.string.errorName, Toast.LENGTH_SHORT).show();
             } else {
+                // Vytvor Person objekt
+                Person person = new Person(name, surname);
+
                 Intent intent = new Intent(UserActivity.this, MainActivity.class);
-                intent.putExtra("USER_NAME", name + " " + surname);
+                intent.putExtra("PERSON", person); // ← jeden objekt namiesto stringu
                 startActivity(intent);
             }
         });

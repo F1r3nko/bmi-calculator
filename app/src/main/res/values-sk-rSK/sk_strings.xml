@@ -35,6 +35,8 @@
     <string name="category_normal"      >Normálna váha</string>
     <string name="category_overweight"  >Nadváha</string>
     <string name="category_obese"       >Obezita</string>
+    <string name="history_bmi"          >Historia BMI</string>
+
 
 
 

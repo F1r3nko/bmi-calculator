@@ -34,6 +34,7 @@
     <string name="category_normal"      >Normal</string>
     <string name="category_overweight"  >Overweight</string>
     <string name="category_obese"       >Obese</string>
+    <string name="history_bmi"          >History of BMI</string>
 
 
 

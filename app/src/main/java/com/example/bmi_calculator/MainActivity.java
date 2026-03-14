@@ -23,92 +23,81 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
         EdgeToEdge.enable(this);
-        setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);// na vysku navzdy
+        setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
 
-        // Inicializácia
         TextView tvNameSurname = findViewById(R.id.nameSurname);
-        Button btnCalculate = findViewById(R.id.btnCalculate);
-        layoutMale = findViewById(R.id.layoutMale);
-        layoutFemale = findViewById(R.id.layoutFemale);
-        Slider sliderHeight = findViewById(R.id.sliderHeight);
-        TextView tvHeight = findViewById(R.id.tvHeight);
-        EditText etWeight = findViewById(R.id.et_weight);
-        EditText etAge = findViewById(R.id.et_age);
+        Button btnCalculate    = findViewById(R.id.btnCalculate);
+        layoutMale             = findViewById(R.id.layoutMale);
+        layoutFemale           = findViewById(R.id.layoutFemale);
+        Slider sliderHeight    = findViewById(R.id.sliderHeight);
+        TextView tvHeight      = findViewById(R.id.tvHeight);
+        EditText etWeight      = findViewById(R.id.et_weight);
+        EditText etAge         = findViewById(R.id.et_age);
         ImageButton btnSettings = findViewById(R.id.btnSettings);
 
-        btnSettings.setOnClickListener(v -> {
+        // ← Prijmi Person objekt
+        Person person = (Person) getIntent().getSerializableExtra("PERSON");
 
-            Intent intentSetting = new Intent(MainActivity.this, LanguageActivity.class);
-            startActivity(intentSetting);
-        });
+        // Zobraz meno cez metódu getFullName()
+        if (person != null) {
+            tvNameSurname.setText(person.getFullName());
+        }
 
+        btnSettings.setOnClickListener(v ->
+                startActivity(new Intent(MainActivity.this, LanguageActivity.class)));
 
+        sliderHeight.addOnChangeListener((slider, value, fromUser) ->
+                tvHeight.setText(String.valueOf((int) value)));
 
-        String nameAndSurname = getIntent().getStringExtra("USER_NAME");
-        tvNameSurname.setText(nameAndSurname);
-
-
-        // Slider (Pravítko) logika
-        sliderHeight.addOnChangeListener((slider, value, fromUser) -> {
-            tvHeight.setText(String.valueOf((int) value));
-        });
-
-        // Výber pohlavia - klik na celú kartu
         layoutMale.setOnClickListener(v -> {
             selectedGender = getString(R.string.male);
             updateGenderUI();
         });
-
         layoutFemale.setOnClickListener(v -> {
             selectedGender = getString(R.string.female);
             updateGenderUI();
         });
 
-        // Tlačidlo Calculate
         btnCalculate.setOnClickListener(v -> {
             String weightStr = etWeight.getText().toString().trim();
-            String ageStr = etAge.getText().toString().trim();
-            String height = tvHeight.getText().toString().trim();
-
+            String ageStr    = etAge.getText().toString().trim();
+            String heightStr = tvHeight.getText().toString().trim();
 
             if (selectedGender == null || selectedGender.equals("neurcene")) {
-                Toast.makeText(MainActivity.this, R.string.errorGender, Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, R.string.errorGender, Toast.LENGTH_SHORT).show();
                 return;
             }
-
             if (weightStr.isEmpty()) {
-                Toast.makeText(MainActivity.this, R.string.errorWeight, Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, R.string.errorWeight, Toast.LENGTH_SHORT).show();
                 return;
             }
-
             if (ageStr.isEmpty()) {
-                Toast.makeText(MainActivity.this, R.string.errorAge, Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, R.string.errorAge, Toast.LENGTH_SHORT).show();
                 return;
             }
 
-            // v MainActivity – vo vnútri onClickListener pre btnCalculate
             try {
-                double weight = Double.parseDouble(weightStr);
-                int age = Integer.parseInt(ageStr);
-                int heightCm = Integer.parseInt(height);
+                double weight  = Double.parseDouble(weightStr);
+                int age        = Integer.parseInt(ageStr);
+                int heightCm   = Integer.parseInt(heightStr);
+                float bmi      = BmiCalculate.calculateBMI(selectedGender, age, weight, heightCm);
 
-                float bmi = BmiCalculate.calculateBMI(selectedGender, age, weight, heightCm);
+                // ← Doplň všetky dáta do Person objektu
+                person.setAge(age);
+                person.setWeight(weight);
+                person.setHeight(heightCm);
+                person.setGender(selectedGender);
+                person.setBmi(bmi);
 
+                // ← Pošli celý Person objekt
                 Intent intent = new Intent(MainActivity.this, ResultActivity.class);
-                intent.putExtra("BMI", bmi);
-                intent.putExtra("USER_NAME", getIntent().getStringExtra("USER_NAME"));
-                intent.putExtra("GENDER", selectedGender);
-                intent.putExtra("HEIGHT", heightCm);
-                intent.putExtra("WEIGHT", weight);
-                intent.putExtra("AGE", age);
-
+                intent.putExtra("PERSON", person);
                 startActivity(intent);
 
             } catch (NumberFormatException e) {
-                Toast.makeText(MainActivity.this, R.string.errorNumbers, Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, R.string.errorNumbers, Toast.LENGTH_SHORT).show();
             }
         });
-
     }
 
     private void updateGenderUI() {

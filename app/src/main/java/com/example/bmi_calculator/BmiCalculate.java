@@ -28,6 +28,7 @@ public class BmiCalculate {
         }
     }
 
+
     public static String getUrlForCategoryKey(String categoryKey) {
         switch (categoryKey) {
             case "underweight":
